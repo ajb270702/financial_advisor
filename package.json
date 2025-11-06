@@ -1,0 +1,68 @@
+{
+  "name": "api.financeanalysis",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "ts-node src/server.ts",
+    "build": "tsc",
+    "dev": "nodemon --exec ts-node src/server.ts",
+    "lint": "eslint src --ext .ts,.tsx,.test.ts",
+    "lint-fix": "eslint src --ext .ts,.tsx,.test.ts --fix",
+    "test": "jest --coverage"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JayyLangg/api.financeAnalysis.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/JayyLangg/api.financeAnalysis/issues"
+  },
+  "homepage": "https://github.com/JayyLangg/api.financeAnalysis#readme",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.767.0",
+    "@aws-sdk/lib-dynamodb": "^3.767.0",
+    "@types/node": "^22.13.10",
+    "@typescript-eslint/eslint-plugin": "^8.26.1",
+    "@typescript-eslint/parser": "^8.26.1",
+    "chart.js": "^4.4.8",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "eslint": "^9.22.0",
+    "express": "^4.21.2",
+    "http-errors": "^2.0.0",
+    "jsdom": "^26.0.0",
+    "nodemon": "^3.1.9",
+    "openai": "^4.87.3",
+    "redis": "^4.7.0",
+    "snyk": "^1.1296.0",
+    "tough-cookie": "^5.1.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.2",
+    "yahoo-finance2": "^2.13.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.10",
+    "@babel/preset-env": "^7.26.9",
+    "@babel/preset-typescript": "^7.27.0",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.12",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^20.14.2",
+    "@types/redis": "^4.0.10",
+    "@types/supertest": "^6.0.2",
+    "aws-sdk-mock": "^6.2.1",
+    "babel-jest": "^29.7.0",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.4.5"
+  }
+}

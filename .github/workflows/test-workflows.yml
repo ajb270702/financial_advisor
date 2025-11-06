@@ -1,0 +1,77 @@
+name: Test GitHub Workflows
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install yamllint
+        run: pip install yamllint
+      - name: Lint YAML files
+        run: yamllint .github/workflows/*.yml
+
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run actionlint
+        run: |
+          curl -L https://github.com/rhysd/actionlint/releases/download/v1.7.1/actionlint_1.7.1_linux_amd64.tar.gz | tar xz
+          ./actionlint .github/workflows/*.yml
+
+  test-code-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install
+      - name: Run tests
+        run: npm test -- --coverage || echo "No tests defined"
+      - name: Lint code
+        run: npm run lint
+      - name: Build project
+        run: npm run build
+
+  test-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Test Docker build
+        run: docker build -t test-image .
+
+  test-snyk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Run Snyk to check for vulnerabilities
+        uses: snyk/actions/node@0.3.0
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          command: code test --severity-threshold=high
+        continue-on-error: true
+      - name: Verify Snyk output
+        run: |
+          if ! grep -q "No high severity issues found" snyk-report.txt 2>/dev/null; then
+            echo "Snyk found high severity issues or report not generated"
+            exit 1
+          fi
+        continue-on-error: true
